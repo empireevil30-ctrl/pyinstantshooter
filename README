@@ -206,3 +206,4 @@ in ordine alfabetico e mette `Default` come prima voce.
 > Poiché la cartella `plugins/` è condivisa, un plugin aggiunto qui è
 > immediatamente disponibile in **tutte e tre** le versioni (Python2, Python3,
 > Python3Tk), senza bisogno di copiarlo.
+ok
