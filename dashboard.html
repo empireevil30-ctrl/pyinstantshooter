@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Multi Stroke Trading Ltd</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Multi Stroke Trading</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="market.html">Markets</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard">
+        <div class="container">
+            <h2>Portfolio Dashboard</h2>
+            
+            <!-- Portfolio Overview Cards -->
+            <div class="portfolio-overview">
+                <div class="overview-card">
+                    <h3>Total Balance</h3>
+                    <p class="balance">$125,450.00</p>
+                    <span class="change positive">+2.5%</span>
+                </div>
+                <div class="overview-card">
+                    <h3>Available Cash</h3>
+                    <p class="balance">$25,450.00</p>
+                </div>
+                <div class="overview-card">
+                    <h3>Total Invested</h3>
+                    <p class="balance">$100,000.00</p>
+                    <span class="change positive">+4.2%</span>
+                </div>
+                <div class="overview-card">
+                    <h3>Daily Change</h3>
+                    <p class="balance">+$3,150.00</p>
+                    <span class="change positive">+2.58%</span>
+                </div>
+            </div>
+
+            <!-- Portfolio Chart -->
+            <div class="chart-section">
+                <h3>Portfolio Performance</h3>
+                <div class="chart-container">
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Holdings Section -->
+            <div class="holdings-section">
+                <h3>Current Holdings</h3>
+                <div class="holdings-table-wrapper">
+                    <table class="holdings-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total Value</th>
+                                <th>Gain/Loss</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="holdingsBody">
+                            <tr>
+                                <td>AAPL</td>
+                                <td>100</td>
+                                <td>$195.50</td>
+                                <td>$19,550.00</td>
+                                <td class="positive">+$1,550.00 (+8.6%)</td>
+                                <td><button class="btn btn-small">Sell</button></td>
+                            </tr>
+                            <tr>
+                                <td>GOOGL</td>
+                                <td>50</td>
+                                <td>$140.25</td>
+                                <td>$7,012.50</td>
+                                <td class="positive">+$512.50 (+7.9%)</td>
+                                <td><button class="btn btn-small">Sell</button></td>
+                            </tr>
+                            <tr>
+                                <td>MSFT</td>
+                                <td>75</td>
+                                <td>$320.15</td>
+                                <td>$24,011.25</td>
+                                <td class="positive">+$1,011.25 (+4.4%)</td>
+                                <td><button class="btn btn-small">Sell</button></td>
+                            </tr>
+                            <tr>
+                                <td>TSLA</td>
+                                <td>40</td>
+                                <td>$245.80</td>
+                                <td>$9,832.00</td>
+                                <td class="negative">-$468.00 (-4.5%)</td>
+                                <td><button class="btn btn-small">Sell</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="transactions-section">
+                <h3>Recent Transactions</h3>
+                <div class="transactions-list">
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <p class="transaction-title">Bought AAPL</p>
+                            <p class="transaction-time">2 hours ago</p>
+                        </div>
+                        <p class="transaction-amount">-$5,200.00</p>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <p class="transaction-title">Sold GOOGL</p>
+                            <p class="transaction-time">1 day ago</p>
+                        </div>
+                        <p class="transaction-amount positive">+$3,500.00</p>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <p class="transaction-title">Deposit</p>
+                            <p class="transaction-time">3 days ago</p>
+                        </div>
+                        <p class="transaction-amount positive">+$10,000.00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="dashboard-actions">
+                <button class="btn btn-primary" onclick="openBuyModal()">Buy</button>
+                <button class="btn btn-secondary" onclick="openSellModal()">Sell</button>
+                <button class="btn btn-secondary" onclick="openDepositModal()">Deposit</button>
+                <button class="btn btn-secondary" onclick="openWithdrawModal()">Withdraw</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Multi Stroke Trading Ltd. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a> | 
+                <a href="#terms">Terms of Service</a> | 
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="tradeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="tradeModalTitle">Trade</h2>
+            <form id="tradeForm">
+                <input type="text" placeholder="Symbol" required>
+                <input type="number" placeholder="Quantity" required>
+                <input type="number" placeholder="Price" required>
+                <button type="submit" class="btn btn-primary">Confirm Trade</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

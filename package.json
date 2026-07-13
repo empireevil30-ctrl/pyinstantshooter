@@ -1,0 +1,27 @@
+{
+  "name": "multi-stroke-trading",
+  "version": "1.0.0",
+  "description": "Professional brokerage website for Multi Stroke Trading Ltd",
+  "main": "js/main.js",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "npx live-server",
+    "build": "echo 'Build script - customize as needed'",
+    "test": "echo 'Test script - add your test commands here'"
+  },
+  "keywords": [
+    "trading",
+    "brokerage",
+    "financial",
+    "investment",
+    "markets"
+  ],
+  "author": "Multi Stroke Trading Ltd",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0"
+  }
+}
